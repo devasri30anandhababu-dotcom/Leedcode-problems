@@ -5,8 +5,10 @@ class Solution {
         for (int[] pair : pairs) {
             int start = pair[0];
             int end = pair[1];
+            
             graph.computeIfAbsent(start, k -> new ArrayDeque<>())
                  .addLast(end);
+            
             degrees.put(start, degrees.getOrDefault(start, 0) + 1);
             degrees.put(end, degrees.getOrDefault(end, 0) - 1);
         }
